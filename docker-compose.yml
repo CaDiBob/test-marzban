@@ -1,8 +1,10 @@
 services:
   marzban:
-    image: gozargah/marzban:latest
+    build:
+      context: .
     restart: always
     env_file: .env
     network_mode: host
     volumes:
       - /var/lib/marzban:/var/lib/marzban
+      - /root/Xray-core/xray:/root/Xray-core/xray

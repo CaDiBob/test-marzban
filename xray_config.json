@@ -1,38 +1,82 @@
 {
-  "log": {
-    "loglevel": "warning"
-  },
-  "routing": {
-    "rules": [
-      {
-        "ip": [
-          "geoip:private"
-        ],
-        "outboundTag": "BLOCK",
-        "type": "field"
-      }
-    ]
-  },
-  "inbounds": [
-    {
-      "tag": "Shadowsocks TCP",
-      "listen": "0.0.0.0",
-      "port": 1080,
-      "protocol": "shadowsocks",
-      "settings": {
-        "clients": [],
-        "network": "tcp,udp"
-      }
-    }
-  ],
-  "outbounds": [
-    {
-      "protocol": "freedom",
-      "tag": "DIRECT"
+    "log": {
+        "loglevel": "debug",
+        "access": "/code/xray-access.log",
+        "error": "/code/xray-error.log"
     },
-    {
-      "protocol": "blackhole",
-      "tag": "BLOCK"
-    }
-  ]
+    "routing": {
+        "domainStrategy": "AsIs",
+        "rules": [
+            {
+                "type": "field",
+                "ip": [
+                    "geoip:private"
+                ],
+                "outboundTag": "BLOCK"
+            }
+        ],
+        "geoip": {
+            "path": "/usr/local/share/xray/geoip.dat"
+        },
+        "geosite": {
+            "path": "/usr/local/share/xray/geosite.dat"
+        }
+    },
+    "inbounds": [
+        {
+            "tag": "VLESS TCP REALITY",
+            "listen": "0.0.0.0",
+            "port": 443,
+            "protocol": "vless",
+            "settings": {
+                "clients": [],
+                "decryption": "none"
+            },
+            "streamSettings": {
+                "network": "tcp",
+                "tcpSettings": {},
+                "security": "reality",
+                "realitySettings": {
+                    "show": false,
+                    "dest": "cloudflare.com.com:443",
+                    "xver": 0,
+                    "serverNames": [
+                        "cloudflare.com"
+                    ],
+                    "privateKey": "4MKaFR1TQj5lYVC5RtBD97NT83x8Dg2fpOE8aOflfkA",
+                    "shortIds": [
+                        "e0e23d5a23feffb8"
+                    ]
+                }
+            },
+            "sniffing": {
+                "enabled": true,
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ]
+            }
+        },
+        {
+            "tag": "Shadowsocks TCP",
+            "listen": "0.0.0.0",
+            "port": 1080,
+            "protocol": "shadowsocks",
+            "settings": {
+                "clients": [],
+                "network": "tcp,udp"
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "freedom",
+            "tag": "DIRECT"
+        },
+        {
+            "protocol": "blackhole",
+            "tag": "BLOCK"
+        }
+    ]
 }

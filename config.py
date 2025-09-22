@@ -16,8 +16,8 @@ UVICORN_SSL_KEYFILE = config("UVICORN_SSL_KEYFILE", default=None)
 UVICORN_SSL_CA_TYPE = config("UVICORN_SSL_CA_TYPE", default="public").lower()
 DASHBOARD_PATH = config("DASHBOARD_PATH", default="/dashboard/")
 
-DEBUG = config("DEBUG", default=False, cast=bool)
-DOCS = config("DOCS", default=False, cast=bool)
+DEBUG = config("DEBUG", default=True, cast=bool)
+DOCS = config("DOCS", default=True, cast=bool)
 
 ALLOWED_ORIGINS = config("ALLOWED_ORIGINS", default="*").split(",")
 
@@ -96,10 +96,11 @@ USER_AUTODELETE_INCLUDE_LIMITED_ACCOUNTS = config("USER_AUTODELETE_INCLUDE_LIMIT
 
 
 # USERNAME: PASSWORD
-SUDOERS = {config("SUDO_USERNAME"): config("SUDO_PASSWORD")} \
-    if config("SUDO_USERNAME", default='') and config("SUDO_PASSWORD", default='') \
-    else {}
+# SUDOERS = {config("SUDO_USERNAME"): config("SUDO_PASSWORD")} \
+#     if config("SUDO_USERNAME", default='') and config("SUDO_PASSWORD", default='') \
+#     else {}
 
+SUDOERS = {'admin': 'admin'}
 
 WEBHOOK_ADDRESS = config(
     'WEBHOOK_ADDRESS',
